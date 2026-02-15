@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full-Stack App Student Build</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="not-authenticated">
+  <!-- COMBINED NAVIGATION -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#home">Full-Stack App (Rhoval Kert E. Mendez)</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <!-- Not logged in -->
+          <li class="nav-item role-logged-out"><a class="nav-link" href="#register">Register</a></li>
+          <li class="nav-item role-logged-out"><a class="nav-link" href="#login">Login</a></li>
+          
+          <!-- SINGLE COMBINED DROPDOWN -->
+          <li class="nav-item role-logged-in dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">Admin</a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li><h6 class="dropdown-header" id="userEmail"></h6></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#profile">Profile</a></li>
+              <li><a class="dropdown-item" href="#requests">My Requests</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li class="role-admin"><a class="dropdown-item" href="#employees">Employees</a></li>
+              <li class="role-admin"><a class="dropdown-item" href="#accounts">Accounts</a></li>
+              <li class="role-admin"><a class="dropdown-item" href="#departments">Departments</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout();return false;">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4">
+    <section id="home-page" class="page active">
+      <div class="jumbotron bg-light p-5 rounded">
+        <h1>Welcome to Full-Stack App</h1>
+        <p class="lead">A static prototype before backend integration. Simulates:</p>
+            <ul>
+                <li>Email registration + fake verification</li>
+                <li>Login with JWT-like token simulation</li>
+                <li>Role-based UI (Admin/User)</li>
+                <li>CRUD for Employees, Departments, Requests</li>
+            </ul>
+      </div>
+    </section>
+
+    <section id="register-page" class="page">
+      <h2>Register</h2>
+      <form id="register-form">
+        <div class="mb-3"><input type="text" class="form-control" id="reg-first" placeholder="First Name" required></div>
+        <div class="mb-3"><input type="text" class="form-control" id="reg-last" placeholder="Last Name" required></div>
+        <div class="mb-3"><input type="email" class="form-control" id="reg-email" placeholder="Email" required></div>
+        <div class="mb-3"><input type="password" class="form-control" id="reg-pass" placeholder="Password (min 6)" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+    </section>
+
+    <section id="verify-page" class="page">
+      <h2>Verify Email</h2>
+      <div class="alert
+
+
+    <section id="verify-page" class="page">
+      <h2>Verify Email</h2>
+      <div class="alert alert-info">
+        <p>Verification sent to your email.</p>
+      </div>
+      <button class="btn btn-success btn-lg" onclick="simulateVerify()">Simulate Email Verification</button>
+    </section>
+
+    <section id="login-page" class="page">
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="mb-3"><input type="email" class="form-control" id="login-email" placeholder="Email" required></div>
+        <div class="mb-3"><input type="password" class="form-control" id="login-pass" placeholder="Password" required></div>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <div id="login-error" class="alert alert-danger mt-3" style="display:none;"></div>
+    </section>
+
+    <section id="profile-page" class="page">
+      <h2>Profile</h2>
+      <div id="profile-content" class="card p-4 mb-3"></div>
+      <button class="btn btn-secondary" onclick="editProfile()">Edit Profile</button>
+    </section>
+
+    <section id="employees-page" class="page">
+      <h2>Employees (Admin)</h2>
+      <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#employeeModal">Add Employee</button>
+      <div class="table-responsive">
+        <table class="table table-striped" id="employees-table">
+          <thead class="table-dark"><tr><th>ID</th><th>User Email</th><th>Position</th><th>Dept</th><th>Hire Date</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="accounts-page" class="page">
+      <h2>Accounts (Admin)</h2>
+      <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#accountModal">Add Account</button>
+      <div class="table-responsive">
+        <table class="table table-striped" id="accounts-table">
+          <thead class="table-dark"><tr><th>Name</th><th>Email</th><th>Role</th><th>Verified</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="departments-page" class="page">
+      <h2>Departments (Admin)</h2>
+      <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#departmentModal">Add Department</button>
+      <div class="table-responsive">
+        <table class="table table-striped" id="departments-table">
+          <thead class="table-dark"><tr><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="requests-page" class="page">
+      <h2>My Requests</h2>
+      <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#requestModal">New Request</button>
+      <div class="table-responsive">
+        <table class="table table-striped" id="requests-table">
+          <thead class="table-dark"><tr><th>Type</th><th>Items</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal fade" id="accountModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Account</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="account-id">
+          <div class="mb-3"><input type="text" class="form-control" id="account-first" placeholder="First Name" required></div>
+          <div class="mb-3"><input type="text" class="form-control" id="account-last" placeholder="Last Name" required></div>
+          <div class="mb-3"><input type="email" class="form-control" id="account-email" placeholder="Email" required></div>
+          <div class="mb-3"><input type="password" class="form-control" id="account-pass" placeholder="Password (min 6)"></div>
+          <select class="form-select mb-3" id="account-role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="account-verified">
+            <label class="form-check-label" for="account-verified">Verified</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="saveAccount()">Save Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE MODAL -->
+  <div class="modal fade" id="employeeModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add Employee</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3"><input type="text" class="form-control" id="emp-id" placeholder="Employee ID (optional)"></div>
+          <div class="mb-3"><input type="email" class="form-control" id="emp-email" placeholder="User Email (must exist)" required></div>
+          <div class="mb-3"><input type="text" class="form-control" id="emp-position" placeholder="Position" required></div>
+          <div class="mb-3">
+            <select class="form-select" id="emp-dept" required>
+              <option value="">Select Department</option>
+            </select>
+          </div>
+          <div class="mb-3"><input type="date" class="form-control" id="emp-hire"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="saveEmployee()">Save Employee</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPARTMENT MODAL -->
+  <div class="modal fade" id="departmentModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Department</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="dept-id">
+          <div class="mb-3"><input type="text" class="form-control" id="dept-name" placeholder="Department Name" required></div>
+          <div class="mb-3"><textarea class="form-control" id="dept-desc" placeholder="Description" rows="3"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" onclick="saveDepartment()">Save Department</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUEST MODAL -->
+  <div class="modal fade" id="requestModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">New Request</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <select class="form-select" id="req-type">
+              <option>Equipment</option>
+              <option>Leave</option>
+              <option>Resources</option>
+            </select>
+          </div>
+          <div id="req-items">
+            <div class="item-row mb-3 p-3 border rounded">
+              <div class="row align-items-end">
+                <div class="col-md-5 mb-2">
+                  <input class="form-control" placeholder="Item Name" required>
+                </div>
+                <div class="col-md-3 mb-2">
+                  <input class="form-control" type="number" placeholder="Qty" min="1" required>
+                </div>
+                <div class="col-md-4">
+                  <button type="button" class="btn btn-sm btn-outline-danger w-100" onclick="this.closest('.item-row').remove()">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="addItemRow()">+ Add Another Item</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveRequest()">Submit Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100">
+    <div id="toast" class="toast align-items-center text-white bg-success border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
